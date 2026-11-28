@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/exams_data.dart';
 import '../models/exam.dart';
 import '../widgets/exam_card.dart';
+import 'exam_detail_screen.dart';
 import '../widgets/exam_count_badge.dart';
 
 const String studentIndex = '233053';
@@ -32,7 +33,12 @@ class ExamListScreen extends StatelessWidget {
           return ExamCard(
             exam: exam,
             onTap: () {
-              // Navigation to the detail screen is added in a later step.
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ExamDetailScreen(exam: exam),
+                ),
+              );
             },
           );
         },
