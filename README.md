@@ -1,69 +1,69 @@
-# Exam Schedule – Lab 1
+# Распоред за испити – Лабораториска вежба 1
 
-**Course:** Mobile Information Systems  
-**Student index:** 233053
+**Предмет:** Мобилни информациски системи  
+**Број на индекс:** 233053
 
-A Flutter application that displays an exam schedule. It shows a chronologically sorted list of exams and a detailed view for each exam with a countdown until the exam starts.
+Flutter апликација за приказ на распоред за испити. Апликацијата прикажува листа на испити подредени хронолошки, како и детален приказ за секој испит со одбројување до почетокот на испитот.
 
-## Features
+## Функционалности
 
-### Home screen (exam list)
-- AppBar title: **"Exam Schedule - 233053"**
-- List of **12 exams**, each displayed in a `Card` with:
-  - subject name
-  - exam date (📅 `Icons.calendar_today`)
-  - exam time (🕒 `Icons.access_time`)
-  - rooms where the exam is held (🚪 `Icons.meeting_room`)
-- Exams are **sorted chronologically** by date and time
-- **Different colors** for past and upcoming exams:
-  - upcoming: colored (indigo) card with an accent stripe and an "Upcoming" chip
-  - past: grey card, struck-through subject name and a "Passed" chip
-- A **badge** at the bottom of the screen showing the total number of exams
+### Почетен екран (листа на испити)
+- Наслов во AppBar: **„Распоред за испити - 233053“**
+- Листа од **12 испити**, секој прикажан во `Card` со:
+  - име на предметот
+  - датум на испитот (📅 `Icons.calendar_today`)
+  - време на испитот (🕒 `Icons.access_time`)
+  - простории каде што се одржува испитот (🚪 `Icons.meeting_room`)
+- Испитите се **подредени хронолошки** според датум и време
+- **Различни бои** за поминати и претстојни испити:
+  - претстојни: обоена (индиго) картичка со лента за акцент и ознака „Претстоен“
+  - поминати: сива картичка, прецртано име на предметот и ознака „Поминат“
+- **Беџ** на дното од екранот кој го прикажува вкупниот број на испити
 
-### Detailed exam view
-- Opens when a card is tapped
-- Shows the subject name, status, date, day of the week, time and all rooms
-- Shows the **time remaining** until the exam in the format **"X days, Y hours"**. For exams that have already passed, it shows how long ago they took place.
+### Детален приказ на испит
+- Се отвора со клик на картичката
+- Ги прикажува името на предметот, статусот, датумот, денот во неделата, времето и сите простории
+- Го прикажува **преостанатото време** до испитот во формат **„X дена, Y часа“**. За испитите што веќе поминале, прикажува колку време поминало од нив.
 
-## Technical details
-- Static (hardcoded) list of exams
-- Named parameters in all constructors (`Exam`, `ExamCard`, `ExamCountBadge`, `InfoRow`, `ExamDetailScreen`)
-- Code organized into folders: `models`, `screens`, `widgets` (plus `data` and `utils`)
+## Технички детали
+- Статички (hardcoded) податоци за испитите
+- Именувани параметри во сите конструктори (`Exam`, `ExamCard`, `ExamCountBadge`, `InfoRow`, `ExamDetailScreen`)
+- Кодот е организиран во папки: `models`, `screens`, `widgets` (плус `data` и `utils`)
 
-## Project structure
+## Структура на проектот
 ```
 lib/
-├── main.dart                       # App entry point and theme
+├── main.dart                       # Влезна точка на апликацијата и тема
 ├── models/
-│   └── exam.dart                   # Exam model (subjectName, dateTime, rooms)
+│   └── exam.dart                   # Модел Exam (subjectName, dateTime, rooms)
 ├── data/
-│   └── exams_data.dart             # Static list of exams
+│   └── exams_data.dart             # Статичка листа на испити
 ├── utils/
-│   └── formatters.dart             # Date/time and "X days, Y hours" formatting
+│   └── formatters.dart             # Форматирање на датум/време и „X дена, Y часа“
 ├── screens/
-│   ├── exam_list_screen.dart       # Home screen with the exam list
-│   └── exam_detail_screen.dart     # Detailed exam view
+│   ├── exam_list_screen.dart       # Почетен екран со листата на испити
+│   └── exam_detail_screen.dart     # Детален приказ на испит
 └── widgets/
-    ├── exam_card.dart              # Card for a single exam
-    ├── exam_count_badge.dart       # Bottom badge with the total number of exams
-    └── info_row.dart               # Icon + label + value row used in the details
+    ├── exam_card.dart              # Картичка за еден испит
+    ├── exam_count_badge.dart       # Беџ на дното со вкупниот број на испити
+    └── info_row.dart               # Ред со икона + наслов + вредност во деталите
 test/
-└── widget_test.dart                # Widget and unit tests
+└── widget_test.dart                # Widget и unit тестови
 ```
 
-## Running the app
+## Стартување на апликацијата
 ```bash
 flutter pub get
 flutter run
 ```
 
-Running the tests:
+Стартување на тестовите:
 ```bash
 flutter test
 ```
 
-## Screenshots
+## Слики од екранот
 
-| Home screen | Exam details (upcoming) | Exam details (past) |
-|:-----------:|:-----------------------:|:-------------------:|
-| ![Home screen](screenshots/home.png) | ![Upcoming exam details](screenshots/detail_upcoming.png) | ![Past exam details](screenshots/detail_past.png) |
+| Почетен екран | Детали за испит (претстоен) | Детали за испит (поминат) |
+|:-------------:|:---------------------------:|:-------------------------:|
+| ![Почетен екран](screenshots/home.png) | ![Детали за претстоен испит](screenshots/detail_upcoming.png) | ![Детали за поминат испит](screenshots/detail_past.png) |

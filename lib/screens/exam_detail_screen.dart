@@ -17,7 +17,7 @@ class ExamDetailScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Exam Details'),
+        title: const Text('Детали за испитот'),
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
       ),
@@ -64,7 +64,7 @@ class ExamDetailScreen extends StatelessWidget {
                 size: 18,
                 color: accentColor,
               ),
-              label: Text(isPast ? 'Passed' : 'Upcoming'),
+              label: Text(isPast ? 'Поминат' : 'Претстоен'),
               labelStyle: TextStyle(
                 color: accentColor,
                 fontWeight: FontWeight.w600,
@@ -105,7 +105,7 @@ class ExamDetailScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    isPast ? 'Exam has passed' : 'Time remaining',
+                    isPast ? 'Испитот е поминат' : 'Преостанато време',
                     style: TextStyle(
                       fontSize: 14,
                       color: foregroundColor.withValues(alpha: 0.85),
@@ -113,7 +113,7 @@ class ExamDetailScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    isPast ? '$timeText ago' : timeText,
+                    isPast ? 'пред $timeText' : timeText,
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
@@ -142,29 +142,30 @@ class ExamDetailScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Details',
+              'Детали',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const Divider(height: 20),
             InfoRow(
               icon: Icons.calendar_today,
-              label: 'Date',
+              label: 'Датум',
               value: formatDate(exam.dateTime),
             ),
             InfoRow(
               icon: Icons.today,
-              label: 'Day',
+              label: 'Ден',
               value: formatWeekday(exam.dateTime),
             ),
             InfoRow(
               icon: Icons.access_time,
-              label: 'Time',
+              label: 'Време',
               value: formatTime(exam.dateTime),
             ),
             InfoRow(
               icon: Icons.meeting_room,
-              label: 'Rooms',
-              value: '$roomCount ${roomCount == 1 ? 'room' : 'rooms'}',
+              label: 'Простории',
+              value:
+                  '$roomCount ${roomCount == 1 ? 'просторија' : 'простории'}',
             ),
             Padding(
               padding: const EdgeInsets.only(left: 54, top: 4),

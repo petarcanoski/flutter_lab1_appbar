@@ -31,7 +31,7 @@ class ExamCountBadge extends StatelessWidget {
           ),
           const SizedBox(width: 18),
           Text(
-            'Total exams: $count',
+            'Вкупно испити: $count',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,

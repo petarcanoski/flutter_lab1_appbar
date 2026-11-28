@@ -150,7 +150,7 @@ class _StatusChip extends StatelessWidget {
           ),
           const SizedBox(width: 4),
           Text(
-            isPast ? 'Passed' : 'Upcoming',
+            isPast ? 'Поминат' : 'Претстоен',
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,

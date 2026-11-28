@@ -12,7 +12,7 @@ void main() {
     testWidgets('shows the title with the student index', (tester) async {
       await tester.pumpWidget(const MyApp());
 
-      expect(find.text('Exam Schedule - 233053'), findsOneWidget);
+      expect(find.text('Распоред за испити - 233053'), findsOneWidget);
     });
 
     testWidgets('has at least 10 exams and shows the total in a badge', (
@@ -23,7 +23,7 @@ void main() {
       expect(exams.length, greaterThanOrEqualTo(10));
       expect(find.byType(Badge), findsOneWidget);
       expect(find.text('${exams.length}'), findsOneWidget);
-      expect(find.text('Total exams: ${exams.length}'), findsOneWidget);
+      expect(find.text('Вкупно испити: ${exams.length}'), findsOneWidget);
     });
 
     testWidgets('lists exams in chronological order', (tester) async {
@@ -43,7 +43,7 @@ void main() {
       await tester.tap(find.byType(Card).first);
       await tester.pumpAndSettle();
 
-      expect(find.text('Exam Details'), findsOneWidget);
+      expect(find.text('Детали за испитот'), findsOneWidget);
       expect(find.byType(ExamDetailScreen), findsOneWidget);
     });
   });
@@ -57,14 +57,14 @@ void main() {
         dateTime: DateTime.now().add(
           const Duration(days: 3, hours: 5, minutes: 30),
         ),
-        rooms: const ['Lab 215', 'Lab 138'],
+        rooms: const ['Лаб 215', 'Лаб 138'],
       );
       await tester.pumpWidget(wrap(exam));
 
-      expect(find.text('Time remaining'), findsOneWidget);
-      expect(find.text('3 days, 5 hours'), findsOneWidget);
-      expect(find.text('Lab 215'), findsOneWidget);
-      expect(find.text('Lab 138'), findsOneWidget);
+      expect(find.text('Преостанато време'), findsOneWidget);
+      expect(find.text('3 дена, 5 часа'), findsOneWidget);
+      expect(find.text('Лаб 215'), findsOneWidget);
+      expect(find.text('Лаб 138'), findsOneWidget);
     });
 
     testWidgets('marks a past exam as passed', (tester) async {
@@ -73,22 +73,22 @@ void main() {
         dateTime: DateTime.now().subtract(
           const Duration(days: 2, hours: 1, minutes: 30),
         ),
-        rooms: const ['Room 223'],
+        rooms: const ['Просторија 223'],
       );
       await tester.pumpWidget(wrap(exam));
 
-      expect(find.text('Exam has passed'), findsOneWidget);
-      expect(find.text('2 days, 1 hour ago'), findsOneWidget);
+      expect(find.text('Испитот е поминат'), findsOneWidget);
+      expect(find.text('пред 2 дена, 1 час'), findsOneWidget);
     });
   });
 
   group('Formatters', () {
-    test('formatTimeRemaining uses the "X days, Y hours" format', () {
+    test('formatTimeRemaining uses the "X дена, Y часа" format', () {
       expect(
         formatTimeRemaining(const Duration(days: 3, hours: 5, minutes: 10)),
-        '3 days, 5 hours',
+        '3 дена, 5 часа',
       );
-      expect(formatTimeRemaining(const Duration(hours: 26)), '1 day, 2 hours');
+      expect(formatTimeRemaining(const Duration(hours: 26)), '1 ден, 2 часа');
     });
 
     test('formatDate and formatTime pad with zeros', () {

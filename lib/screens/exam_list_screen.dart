@@ -21,7 +21,7 @@ class ExamListScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Exam Schedule - $studentIndex'),
+        title: const Text('Распоред за испити - $studentIndex'),
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
       ),
