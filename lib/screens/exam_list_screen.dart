@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/exams_data.dart';
 import '../models/exam.dart';
 import '../widgets/exam_card.dart';
+import '../widgets/exam_count_badge.dart';
 
 const String studentIndex = '233053';
 
@@ -35,6 +36,9 @@ class ExamListScreen extends StatelessWidget {
             },
           );
         },
+      ),
+      bottomNavigationBar: SafeArea(
+        child: ExamCountBadge(count: sortedExams.length),
       ),
     );
   }
