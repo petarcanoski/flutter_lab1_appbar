@@ -7,22 +7,20 @@ class ExamCard extends StatelessWidget {
   final Exam exam;
   final VoidCallback onTap;
 
-  const ExamCard({
-    super.key,
-    required this.exam,
-    required this.onTap,
-  });
+  const ExamCard({super.key, required this.exam, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final isPast = exam.isPast;
 
-    final backgroundColor =
-        isPast ? Colors.grey.shade200 : colorScheme.primaryContainer;
+    final backgroundColor = isPast
+        ? Colors.grey.shade200
+        : colorScheme.primaryContainer;
     final accentColor = isPast ? Colors.grey.shade500 : colorScheme.primary;
-    final textColor =
-        isPast ? Colors.grey.shade700 : colorScheme.onPrimaryContainer;
+    final textColor = isPast
+        ? Colors.grey.shade700
+        : colorScheme.onPrimaryContainer;
 
     return Card(
       color: backgroundColor,

@@ -35,9 +35,7 @@ class ExamListScreen extends StatelessWidget {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (_) => ExamDetailScreen(exam: exam),
-                ),
+                MaterialPageRoute(builder: (_) => ExamDetailScreen(exam: exam)),
               );
             },
           );

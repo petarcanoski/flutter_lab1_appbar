@@ -3,10 +3,7 @@ import 'package:material_ui/material_ui.dart';
 class ExamCountBadge extends StatelessWidget {
   final int count;
 
-  const ExamCountBadge({
-    super.key,
-    required this.count,
-  });
+  const ExamCountBadge({super.key, required this.count});
 
   @override
   Widget build(BuildContext context) {

@@ -14,9 +14,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Exam Schedule',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.indigo),
-      ),
+      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.indigo)),
       home: const ExamListScreen(),
     );
   }

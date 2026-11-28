@@ -7,10 +7,7 @@ import '../widgets/info_row.dart';
 class ExamDetailScreen extends StatelessWidget {
   final Exam exam;
 
-  const ExamDetailScreen({
-    super.key,
-    required this.exam,
-  });
+  const ExamDetailScreen({super.key, required this.exam});
 
   @override
   Widget build(BuildContext context) {
@@ -49,8 +46,9 @@ class ExamDetailScreen extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 34,
-              backgroundColor:
-                  isPast ? Colors.grey.shade200 : colorScheme.primaryContainer,
+              backgroundColor: isPast
+                  ? Colors.grey.shade200
+                  : colorScheme.primaryContainer,
               child: Icon(Icons.school, size: 36, color: accentColor),
             ),
             const SizedBox(height: 12),
@@ -84,7 +82,9 @@ class ExamDetailScreen extends StatelessWidget {
     final timeText = formatTimeRemaining(exam.timeUntil);
 
     final backgroundColor = isPast ? Colors.grey.shade300 : colorScheme.primary;
-    final foregroundColor = isPast ? Colors.grey.shade800 : colorScheme.onPrimary;
+    final foregroundColor = isPast
+        ? Colors.grey.shade800
+        : colorScheme.onPrimary;
 
     return Card(
       color: backgroundColor,
