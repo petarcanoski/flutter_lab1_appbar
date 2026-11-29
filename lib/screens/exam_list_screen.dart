@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../data/exams_data.dart';
 import '../models/exam.dart';
 import '../widgets/exam_card.dart';
-import 'exam_detail_screen.dart';
 import '../widgets/exam_count_badge.dart';
+import 'exam_detail_screen.dart';
 
 const String studentIndex = '233053';
 
